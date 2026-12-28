@@ -1,0 +1,12 @@
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\ConflictException.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\DomainException.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\ICore.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IDatabaseController.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\InvalidPeriodException.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IOccupancy.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IOccupancyService.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IPlugin.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IPluginController.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IUIController.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\ReservationStatus.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\TimeInterval.java
