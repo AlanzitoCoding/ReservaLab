@@ -2,6 +2,8 @@
 
 package br.edu.ifba.inf008.interfaces;
 
+import br.edu.ifba.inf008.interfaces.exceptions.InvalidPeriodException;
+
 import java.time.Instant;
 
 public class TimeInterval {
@@ -11,14 +13,19 @@ public class TimeInterval {
     public TimeInterval() {}
 
     public TimeInterval(Instant start, Instant end){
-        this.start = start;
-        this.end = end;
+        try{
+            validatePeriod(start, end);
+            this.start = start;
+            this.end = end;
+        }
+        catch(InvalidPeriodException ex){
+            throw new InvalidPeriodException(ex.getMessage());
+        }
     }
 
-    public boolean validatePeriod(){
+    private void validatePeriod(Instant start, Instant end) throws InvalidPeriodException{
         if(start.isBefore(Instant.now())
             || end.isBefore(start))
-            return false;
-        return true;
+            throw new InvalidPeriodException("Invalid period!");
     }
 }
