@@ -2,6 +2,7 @@
 
 package br.edu.ifba.inf008.shell.service;
 
+import br.edu.ifba.inf008.shell.core.PluginController;
 import br.edu.ifba.inf008.shell.model.EquipmentUnit;
 import br.edu.ifba.inf008.shell.model.MaintenanceBlock;
 import br.edu.ifba.inf008.shell.model.Reservation;
@@ -20,6 +21,8 @@ import br.edu.ifba.inf008.interfaces.TimeInterval;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
+
+import java.io.Console;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -74,8 +77,8 @@ public class LabOperationsService implements ILabOperationsService {
     }
 
     @Override
-    public MaintenanceBlockView blockUnit(Long unitId, String reason, TimeInterval period) {
-        Objects.requireNonNull(unitId, "unitId must not be null");
+    public MaintenanceBlockView blockUnit(String assetTag, String reason, TimeInterval period) {
+        Objects.requireNonNull(assetTag, "assetTag must not be null");
         Objects.requireNonNull(period, "period must not be null");
         if (reason == null || reason.isBlank()) {
             throw new DomainException("Maintenance reason must not be blank.");
@@ -86,7 +89,7 @@ public class LabOperationsService implements ILabOperationsService {
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
-            EquipmentUnit unit = new JpaEquipmentUnitDAO(em).findById(unitId)
+            EquipmentUnit unit = new JpaEquipmentUnitDAO(em).findByAssetTag(assetTag)
                     .orElseThrow(() -> new DomainException("Equipment unit not found."));
 
             MaintenanceBlockDAO blockDao = new JpaMaintenanceBlockDAO(em);
@@ -100,6 +103,8 @@ public class LabOperationsService implements ILabOperationsService {
 
             MaintenanceBlock saved = blockDao.save(new MaintenanceBlock(unit, reason.trim(), futurePeriod));
             tx.commit();
+            System.out.println(saved);
+
             return new MaintenanceBlockView(
                     saved.getId(),
                     unit.getId(),

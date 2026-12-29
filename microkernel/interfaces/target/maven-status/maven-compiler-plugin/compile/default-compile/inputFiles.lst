@@ -5,6 +5,7 @@ C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab
 C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\ICore.java
 C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IDatabaseController.java
 C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\ILabOperationsService.java
+C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IOccupancy.java
 C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IOccupancyService.java
 C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IPlugin.java
 C:\Users\alanz\Downloads\INF008-especificacao-trabalho-pratico-2026.2\ReservaLab\microkernel\interfaces\src\main\java\br\edu\ifba\inf008\interfaces\IPluginController.java

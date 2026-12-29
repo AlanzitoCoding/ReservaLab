@@ -24,8 +24,7 @@ public class UIController extends Application implements IUIController
     private TabPane tabPane;
     private static UIController uiController;
 
-    public UIController() {
-    }
+    public UIController() { }
 
     @Override
     public void init() {

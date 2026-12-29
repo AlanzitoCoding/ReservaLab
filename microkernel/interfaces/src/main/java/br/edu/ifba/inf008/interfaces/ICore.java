@@ -11,6 +11,8 @@ public abstract class ICore
     public abstract IUIController getUIController();
     public abstract IDatabaseController getDatabaseController();
     public abstract IPluginController getPluginController();
+    public abstract ILabOperationsService getLabOperationsService();
+    public abstract IReservationService getReservationService();
 
     protected static ICore instance = null;
 }

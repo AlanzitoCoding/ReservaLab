@@ -44,4 +44,18 @@ public class JpaEquipmentUnitDAO implements EquipmentUnitDAO {
         .setParameter("equipmentTypeId", equipmentTypeId)
         .getResultList();
     }
+
+    @Override
+    public Optional<EquipmentUnit> findByAssetTag(String assetTag) {
+        Objects.requireNonNull(assetTag, "assetTag must not be null");
+        return em.createQuery(
+            "SELECT u FROM EquipmentUnit u " +
+                    "JOIN FETCH u.equipmentType " +
+                    "WHERE u.assetTag = :assetTag",
+            EquipmentUnit.class
+        )
+        .setParameter("assetTag", assetTag)
+        .getResultStream()
+        .findFirst();
+    }
 }

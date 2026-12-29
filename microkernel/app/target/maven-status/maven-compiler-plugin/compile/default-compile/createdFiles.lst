@@ -1,10 +1,10 @@
 br\edu\ifba\inf008\shell\core\PluginController$1.class
 br\edu\ifba\inf008\shell\model\MaintenanceBlock.class
+br\edu\ifba\inf008\shell\service\LabOperationsService.class
 br\edu\ifba\inf008\shell\core\Core.class
 br\edu\ifba\inf008\shell\core\PluginController.class
 br\edu\ifba\inf008\shell\persistence\jpa\JpaRequesterDAO.class
 br\edu\ifba\inf008\shell\persistence\MaintenanceBlockDAO.class
-br\edu\ifba\inf008\shell\service\OccupancyServiceImpl.class
 br\edu\ifba\inf008\App.class
 br\edu\ifba\inf008\shell\persistence\jpa\JpaEquipmentUnitDAO.class
 br\edu\ifba\inf008\shell\persistence\RequesterDAO.class
@@ -16,9 +16,10 @@ br\edu\ifba\inf008\shell\persistence\ReservationDAO.class
 br\edu\ifba\inf008\shell\model\EquipmentType.class
 br\edu\ifba\inf008\shell\persistence\jpa\JpaEquipmentTypeDAO.class
 br\edu\ifba\inf008\shell\service\ReservationService.class
-br\edu\ifba\inf008\shell\service\MaintenanceBlockService.class
+br\edu\ifba\inf008\shell\service\LabOperationsService$ReservationServiceImpl_Mapper.class
 br\edu\ifba\inf008\shell\model\EquipmentUnit.class
 br\edu\ifba\inf008\shell\model\Requester.class
+br\edu\ifba\inf008\shell\service\OccupancyService.class
 br\edu\ifba\inf008\shell\core\UIController.class
 br\edu\ifba\inf008\shell\core\DatabaseController.class
 br\edu\ifba\inf008\shell\persistence\jpa\JpaReservationDAO.class

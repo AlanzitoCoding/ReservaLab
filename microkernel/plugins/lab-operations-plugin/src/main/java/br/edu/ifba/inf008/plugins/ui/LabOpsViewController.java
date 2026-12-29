@@ -5,6 +5,10 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeParseException;
+
+import br.edu.ifba.inf008.interfaces.ICore;
+import br.edu.ifba.inf008.interfaces.ILabOperationsService;
+import br.edu.ifba.inf008.interfaces.TimeInterval;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
@@ -13,7 +17,9 @@ import javafx.scene.layout.GridPane;
 public class LabOpsViewController {
     private static final ZoneId ZONE = ZoneId.of("America/Bahia");
 
-    private final TextField unitId = new TextField();
+    ILabOperationsService labOps = ICore.getInstance().getLabOperationsService();
+
+    private final TextField assetTag = new TextField();
     private final DatePicker startDate = new DatePicker();
     private final TextField startTime = new TextField();
     private final DatePicker endDate = new DatePicker();
@@ -31,7 +37,7 @@ public class LabOpsViewController {
         grid.setHgap(10);
         grid.setVgap(10);
         grid.setPadding(new Insets(20));
-        grid.addRow(0, new Label("ID da unidade"), unitId);
+        grid.addRow(0, new Label("Código da unidade"), assetTag);
         grid.addRow(1, new Label("Início"), startDate, startTime);
         grid.addRow(2, new Label("Fim"), endDate, endTime);
         grid.addRow(3, new Label("Motivo"), reason);
@@ -41,7 +47,7 @@ public class LabOpsViewController {
 
     private void block() {
         try {
-            long unit = Long.parseLong(unitId.getText().strip());
+            String unit = assetTag.getText().strip();
             ZonedDateTime start = read(startDate, startTime);
             ZonedDateTime end = read(endDate, endTime);
             String text = reason.getText().strip();
@@ -54,6 +60,7 @@ public class LabOpsViewController {
                 show("Informe um motivo com até 255 caracteres.");
             } else {
                 // TODO: chamar o serviço de manutenção com unit, start.toInstant(), end.toInstant() e text
+                labOps.blockUnit(unit, text, new TimeInterval(start.toInstant(), end.toInstant()));
                 show("Dados válidos. O bloqueio ainda não é gravado.");
             }
         } catch (NumberFormatException e) {

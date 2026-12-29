@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface EquipmentUnitDAO {
     Optional<EquipmentUnit> findById(Long id);
     List<EquipmentUnit> findByTypeId(Long equipmentTypeId);
+    Optional<EquipmentUnit> findByAssetTag(String assetTag);
 }

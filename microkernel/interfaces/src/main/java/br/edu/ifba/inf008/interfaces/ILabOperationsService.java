@@ -11,5 +11,5 @@ import java.util.List;
 public interface ILabOperationsService {
     List<ReservationView> listReservationsByRequester(Long requesterId);
     ReservationView cancelReservation(Long reservationId, Instant now);
-    MaintenanceBlockView blockUnit(Long unitId, String reason, TimeInterval period);
+    MaintenanceBlockView blockUnit(String assetTag, String reason, TimeInterval period);
 }
