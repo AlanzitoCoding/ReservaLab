@@ -29,8 +29,6 @@ public class Reservation implements IOccupancy {
     public boolean blocks(TimeInterval requestedPeriod){
         if(requestedPeriod == null)
             return false;
-        if(requestedPeriod.validatePeriod())
-            return false;
 
 
         return true;
