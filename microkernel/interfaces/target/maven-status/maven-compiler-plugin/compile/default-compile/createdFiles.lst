@@ -1,3 +1,4 @@
+br\edu\ifba\inf008\interfaces\Occupancy.class
 br\edu\ifba\inf008\interfaces\InvalidPeriodException.class
 br\edu\ifba\inf008\interfaces\IPlugin.class
 br\edu\ifba\inf008\interfaces\DomainException.class
@@ -9,4 +10,3 @@ br\edu\ifba\inf008\interfaces\ReservationStatus.class
 br\edu\ifba\inf008\interfaces\ConflictException.class
 br\edu\ifba\inf008\interfaces\IUIController.class
 br\edu\ifba\inf008\interfaces\IPluginController.class
-br\edu\ifba\inf008\interfaces\IOccupancy.class
