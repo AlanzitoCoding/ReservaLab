@@ -7,20 +7,32 @@ import br.edu.ifba.inf008.interfaces.exceptions.InvalidPeriodException;
 import java.time.Instant;
 
 public class TimeInterval {
-    private Instant start;
-    private Instant end;
+    private Instant startAt;
+    private Instant endAt;
 
     public TimeInterval() {}
 
-    public TimeInterval(Instant start, Instant end){
+    public TimeInterval(Instant startsAt, Instant endsAt){
         try{
-            validatePeriod(start, end);
-            this.start = start;
-            this.end = end;
+            validatePeriod(startsAt, endsAt);
+            this.startAt = startsAt;
+            this.endAt = endsAt;
         }
         catch(InvalidPeriodException ex){
             throw new InvalidPeriodException(ex.getMessage());
         }
+    }
+
+    public Instant startAt(){
+        return startAt;
+    }
+
+    public Instant endAt(){
+        return endAt;
+    }
+
+    public boolean overlaps(TimeInterval other){
+        return startAt.isBefore(other.endAt) && other.startAt.isBefore(endAt);
     }
 
     private void validatePeriod(Instant start, Instant end) throws InvalidPeriodException{

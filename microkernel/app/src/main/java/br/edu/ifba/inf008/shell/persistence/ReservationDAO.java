@@ -1,16 +1,17 @@
+/* Louvado seja o Senhor */
+
 package br.edu.ifba.inf008.shell.persistence;
 
-import br.edu.ifba.inf008.interfaces.TimeInterval;
-import br.edu.ifba.inf008.shell.model.EquipmentType;
-import br.edu.ifba.inf008.shell.model.EquipmentUnit;
-import br.edu.ifba.inf008.shell.model.Requester;
 import br.edu.ifba.inf008.shell.model.Reservation;
-
+import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 public interface ReservationDAO {
-    List<Reservation> checkAvailability(EquipmentType type, TimeInterval interval);
-    Reservation reserveUnit(Requester requester, EquipmentUnit unit, TimeInterval interval);
-    List<Reservation> getAllReservationsByRequesterId(int id);
-    void cancelReservation(Reservation reservation);
+    Optional<Reservation> findById(Long id);
+    Optional<Reservation> findByIdWithDetails(Long id);
+    List<Reservation> findByRequesterIdWithDetails(Long requesterId);
+    List<Reservation> findByUnitIdOverlapping(Long unitId, Instant startAt, Instant endAt);
+    Reservation save(Reservation reservation);
+    Reservation update(Reservation reservation);
 }
