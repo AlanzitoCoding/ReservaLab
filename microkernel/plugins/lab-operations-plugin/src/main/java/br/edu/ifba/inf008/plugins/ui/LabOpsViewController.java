@@ -9,6 +9,9 @@ import java.time.format.DateTimeParseException;
 import br.edu.ifba.inf008.interfaces.ICore;
 import br.edu.ifba.inf008.interfaces.ILabOperationsService;
 import br.edu.ifba.inf008.interfaces.TimeInterval;
+import br.edu.ifba.inf008.interfaces.exceptions.ConflictException;
+import br.edu.ifba.inf008.interfaces.exceptions.DomainException;
+import br.edu.ifba.inf008.interfaces.exceptions.InvalidPeriodException;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
@@ -17,7 +20,7 @@ import javafx.scene.layout.GridPane;
 public class LabOpsViewController {
     private static final ZoneId ZONE = ZoneId.of("America/Bahia");
 
-    ILabOperationsService labOps = ICore.getInstance().getLabOperationsService();
+    private final ILabOperationsService labOps = ICore.getInstance().getLabOperationsService();
 
     private final TextField assetTag = new TextField();
     private final DatePicker startDate = new DatePicker();
@@ -59,16 +62,23 @@ public class LabOpsViewController {
             } else if (text.isEmpty() || text.length() > 255) {
                 show("Informe um motivo com até 255 caracteres.");
             } else {
-                // TODO: chamar o serviço de manutenção com unit, start.toInstant(), end.toInstant() e text
                 labOps.blockUnit(unit, text, new TimeInterval(start.toInstant(), end.toInstant()));
-                show("Dados válidos. O bloqueio ainda não é gravado.");
+                reason.clear();
+                show("Unidade " + unit + " bloqueada para manutenção.");
             }
-        } catch (NumberFormatException e) {
-            show("O ID da unidade deve ser um número.");
+        } catch (ConflictException e) {
+            show("A unidade já tem reserva ou manutenção nesse período.");
+        } catch (InvalidPeriodException e) {
+            show("Período inválido: o início deve ser futuro e anterior ao fim.");
+        } catch (DomainException e) {
+            show("Não foi possível bloquear. Confira o código da unidade.");
         } catch (DateTimeParseException e) {
             show("Use o horário no formato HH:mm.");
         } catch (IllegalStateException e) {
             show(e.getMessage());
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+            show("Não foi possível concluir. Verifique o banco de dados.");
         }
     }
 
