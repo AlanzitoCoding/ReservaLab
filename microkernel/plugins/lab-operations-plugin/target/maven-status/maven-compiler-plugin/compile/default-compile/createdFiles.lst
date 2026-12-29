@@ -1,2 +1,4 @@
-br\edu\ifba\inf008\plugins\LabOperationsPlugin.class
 br\edu\ifba\inf008\plugins\ui\LabOpsViewController.class
+br\edu\ifba\inf008\plugins\ui\ReservationListViewController.class
+br\edu\ifba\inf008\plugins\LabOperationsPlugin.class
+br\edu\ifba\inf008\plugins\ui\ReservationListViewController$1.class
