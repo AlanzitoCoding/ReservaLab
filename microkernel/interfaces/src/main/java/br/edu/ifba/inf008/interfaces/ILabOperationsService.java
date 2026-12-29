@@ -1,3 +1,5 @@
+/* Louvado seja o Senhor */
+
 package br.edu.ifba.inf008.interfaces;
 
 import br.edu.ifba.inf008.interfaces.records.MaintenanceBlockView;

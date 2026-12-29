@@ -42,7 +42,7 @@ public class MaintenanceBlock implements IOccupancy {
         this.endAt = period.endAt();
     }
 
-    public TimeInterval toInterval() {
+    private TimeInterval toInterval() {
         return new TimeInterval(startAt, endAt);
     }
 

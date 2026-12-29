@@ -2,10 +2,10 @@
 
 package br.edu.ifba.inf008.shell.persistence.jpa;
 
+import br.edu.ifba.inf008.interfaces.TimeInterval;
 import br.edu.ifba.inf008.shell.model.Reservation;
 import br.edu.ifba.inf008.shell.persistence.ReservationDAO;
 import jakarta.persistence.EntityManager;
-import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,45 +25,45 @@ public class JpaReservationDAO implements ReservationDAO {
     @Override
     public Optional<Reservation> findByIdWithDetails(Long id) {
         return em.createQuery(
-                        "SELECT r FROM Reservation r " +
-                                "JOIN FETCH r.requester " +
-                                "JOIN FETCH r.equipmentUnit u " +
-                                "JOIN FETCH u.equipmentType " +
-                                "WHERE r.id = :id",
-                        Reservation.class
-                )
-                .setParameter("id", id)
-                .getResultStream()
-                .findFirst();
+            "SELECT r FROM Reservation r " +
+                    "JOIN FETCH r.requester " +
+                    "JOIN FETCH r.equipmentUnit u " +
+                    "JOIN FETCH u.equipmentType " +
+                    "WHERE r.id = :id",
+            Reservation.class
+        )
+        .setParameter("id", id)
+        .getResultStream()
+        .findFirst();
     }
 
     @Override
     public List<Reservation> findByRequesterIdWithDetails(Long requesterId) {
         return em.createQuery(
-                        "SELECT r FROM Reservation r " +
-                                "JOIN FETCH r.requester " +
-                                "JOIN FETCH r.equipmentUnit u " +
-                                "JOIN FETCH u.equipmentType " +
-                                "WHERE r.requester.id = :requesterId " +
-                                "ORDER BY r.startAt DESC",
-                        Reservation.class
-                )
-                .setParameter("requesterId", requesterId)
-                .getResultList();
+            "SELECT r FROM Reservation r " +
+                    "JOIN FETCH r.requester " +
+                    "JOIN FETCH r.equipmentUnit u " +
+                    "JOIN FETCH u.equipmentType " +
+                    "WHERE r.requester.id = :requesterId " +
+                    "ORDER BY r.startAt DESC",
+            Reservation.class
+        )
+        .setParameter("requesterId", requesterId)
+        .getResultList();
     }
 
     @Override
-    public List<Reservation> findByUnitIdOverlapping(Long unitId, Instant startAt, Instant endAt) {
+    public List<Reservation> findByUnitIdOverlapping(Long unitId, TimeInterval period) {
         return em.createQuery(
-                        "SELECT r FROM Reservation r " +
-                                "WHERE r.equipmentUnit.id = :unitId " +
-                                "AND r.startAt < :endAt AND r.endAt > :startAt",
-                        Reservation.class
-                )
-                .setParameter("unitId", unitId)
-                .setParameter("startAt", startAt)
-                .setParameter("endAt", endAt)
-                .getResultList();
+            "SELECT r FROM Reservation r " +
+                    "WHERE r.equipmentUnit.id = :unitId " +
+                    "AND r.startAt < :endAt AND r.endAt > :startAt",
+            Reservation.class
+        )
+        .setParameter("unitId", unitId)
+        .setParameter("startAt", period.startAt())
+        .setParameter("endAt", period.endAt())
+        .getResultList();
     }
 
     @Override

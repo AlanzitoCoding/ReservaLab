@@ -1,8 +1,8 @@
-package br.edu.ifba.inf008.interfaces;
+/* Louvado seja o Senhor */
 
-import br.edu.ifba.inf008.interfaces.ICore;
+package br.edu.ifba.inf008.interfaces;
 
 public interface IPluginController
 {
-    public abstract boolean init();
+    boolean init();
 }

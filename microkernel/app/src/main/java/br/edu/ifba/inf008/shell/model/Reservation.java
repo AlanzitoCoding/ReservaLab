@@ -45,9 +45,7 @@ public class Reservation implements IOccupancy {
         this.status = ReservationStatus.CONFIRMED;
     }
 
-    public TimeInterval toInterval() {
-        return new TimeInterval(startAt, endAt);
-    }
+    private TimeInterval toInterval() { return new TimeInterval(startAt, endAt); }
 
     @Override
     public boolean blocks(TimeInterval requestedPeriod) {
